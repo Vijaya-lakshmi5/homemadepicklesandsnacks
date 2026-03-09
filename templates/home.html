@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Home - HomeMade{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Discover Bold Homemade Flavors</h1>
+        <p>Browse handcrafted pickles and crunchy snacks made from family recipes and premium ingredients.</p>
+        {% if session.username != 'admin' %}
+        <a href="{{ url_for('veg_pickles') }}" class="btn" style="margin-top:20px;">Shop Now</a>
+        {% endif %}
+    </div>
+</section>
+
+<div class="container">
+    {% if session.username != 'admin' %}
+    <h2 style="color:#e0e0e0; margin-bottom:20px;">Popular Categories</h2>
+    <div class="grid" style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap;">
+        <a href="{{ url_for('veg_pickles') }}" class="btn" style="padding:15px 25px;">Veg Pickles</a>
+        <a href="{{ url_for('non_veg_pickles') }}" class="btn" style="padding:15px 25px;">Non‑Veg Pickles</a>
+        <a href="{{ url_for('snacks') }}" class="btn" style="padding:15px 25px;">Snacks</a>
+    </div>
+    {% else %}
+    <p>Welcome back, admin! Use the navigation above to view orders.</p>
+    {% endif %}
+</div>
+{% endblock %}

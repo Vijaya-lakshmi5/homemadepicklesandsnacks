@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HomeMade{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="{{ body_class|default('') }}">
+    {% if session.get('logged_in') %}
+    <header>
+        <nav class="navbar">
+            <a class="brand" href="{{ url_for('home') }}">HomeMade</a>
+            <ul class="nav-links">
+                {% if session.username != 'admin' %}
+                    <li><a href="{{ url_for('veg_pickles') }}">Veg</a></li>
+                    <li><a href="{{ url_for('non_veg_pickles') }}">Non-Veg</a></li>
+                    <li><a href="{{ url_for('snacks') }}">Snacks</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                {% endif %}
+                {% if session.username == 'admin' %}
+                    <li><a href="{{ url_for('admin_orders') }}">Orders</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('cart') }}">Cart<span class="cart-counter" id="cart-counter">0</span></a></li>
+                {% endif %}
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 HomeMade Pickles. All rights reserved.</p>
+    </footer>
+</body>
+</html>
